@@ -16,6 +16,7 @@ jobs:
           unzip -o HudMirror.zip
           cd HudMirror
           F=app/src/main/java/com/example/hud/MainActivity.kt
+          sed -i 's/\brotation\b/angleSpinner/g' $F
           sed -i 's/listOf(help/listOf<android.view.View>(help/' $F
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
